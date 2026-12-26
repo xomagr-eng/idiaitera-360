@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="el"><meta charset="utf-8"><title>Έλεγχος απόδοσης</title><link rel="stylesheet" href="style.css"><body><pre id="o"></pre>
+<script src="data/index.js"></script><script src="data/math.js"></script><script src="data/phys.js"></script><script src="data/chem.js"></script><script src="data/bio.js"></script><script src="data/lang.js"></script><script src="render.js"></script>
+<script>
+/* Αποδίδει κάθε κείμενο κάθε μαθήματος και αναφέρει ό,τι δεν βγήκε σωστά */
+const bad = [];
+for (const id in L) { const all = []; (function w(o) { if (typeof o === 'string') all.push(o); else if (o && typeof o === 'object') Object.values(o).forEach(w); })(L[id]);
+  for (const s of all) { const n = RENDER_ERR.length, h = md(s), t = h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '');
+    RENDER_ERR.slice(n).forEach(e => bad.push(id + ' ' + e));
+    if (/[\u0001]|undefined|\bNaN\b/.test(h)) bad.push(id + ' ΧΑΛΑΣΜΕΝΟ ' + s.slice(0, 80));
+    const m = /.{0,25}(\$|\\[a-zA-Z]|\*\*|^!).{0,25}/m.exec(t); if (m && !RENDER_ERR.slice(n).length) bad.push(id + ' ΑΚΑΤΕΡΓΑΣΤΟ ' + m[0]); } }
+document.getElementById('o').textContent = Object.keys(L).length + ' μαθήματα, ' + bad.length + ' προβλήματα\n' + bad.join('\n');
+</script></body></html>
